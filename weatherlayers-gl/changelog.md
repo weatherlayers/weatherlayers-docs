@@ -1,5 +1,15 @@
 # Changelog
 
+### 2026.9.1
+
+_Sep 28st, 2026_
+
+Bug fixes:
+
+* Fix contour filling flat areas with the value exactly on the contour
+* Fix major contour drawn with minor width below the contour value
+* Cache empty texture per device
+
 ### 2026.9.0
 
 _Sep 21st, 2026_

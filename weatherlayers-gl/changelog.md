@@ -1,5 +1,13 @@
 # Changelog
 
+### 2026.12.0
+
+_Dec 5th, 2026_
+
+Peer dependencies:
+
+* **⚠️ Upgrade to deck.gl 9.4.2**
+
 ### 2026.9.1
 
 _Sep 28st, 2026_

@@ -1,5 +1,19 @@
 # Changelog
 
+### 2027.1.0
+
+_TBD_
+
+New features:
+
+* Add `imageBleed` data property to extend edge values into nodata
+
+Peer dependencies:
+
+* **⚠️ Upgrade to deck.gl 10.0.0**
+  * `deviceProps: { type: 'webgl' }` needs to be set in `Deck` constructor, as WebGPU is not supported yet
+  * `resolution` interpretation has changed in `GlobeView` constructor, calculate as 360 / original value
+
 ### 2026.12.0
 
 _Dec 5th, 2026_

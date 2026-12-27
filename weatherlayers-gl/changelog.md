@@ -8,6 +8,10 @@ New features:
 
 * Add `imageBleed` data property to extend edge values into nodata
 
+Minor changes:
+
+* Reduce memory usage of Particle layer by a third
+
 Bug fixes:
 
 * Fix particle speed in `GlobeView` to match the flat map

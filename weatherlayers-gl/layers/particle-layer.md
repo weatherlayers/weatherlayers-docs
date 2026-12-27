@@ -48,7 +48,7 @@ Number of the particles. The greater number of particles, the denser particle tr
 
 Type: number, optional
 
-Default: `100`
+Default: `10`
 
 Max age of the particles in frames. The greater max age, the longer particle trails.
 

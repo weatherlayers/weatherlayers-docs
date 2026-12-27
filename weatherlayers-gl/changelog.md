@@ -12,6 +12,7 @@ Minor changes:
 
 * Improve Particle layer performance
   * Reduce GPU memory usage by a third
+  * Draw particles about 3-7x faster
 
 Bug fixes:
 

@@ -12,7 +12,9 @@ Bug fixes:
 
 * Fix particle speed in `GlobeView` to match the flat map
   * **⚠️ Particles in `GlobeView` are about 3x slower**, multiply `speedFactor` by 3.14 to keep the previous speed
+  * [https://github.com/weatherlayers/weatherlayers-gl/issues/27](https://github.com/weatherlayers/weatherlayers-gl/issues/27)
 * Fix slow Grid layer in `GlobeView` when moving the map
+  * [https://github.com/weatherlayers/weatherlayers-gl/issues/27](https://github.com/weatherlayers/weatherlayers-gl/issues/27)
 * Fix masking of nodata values that can't be represented exactly in float32
 
 Peer dependencies:
@@ -256,7 +258,7 @@ _August 23rd, 2024_
 
 Bug fixes:
 
-* &#x20;**⚠️ Fix `The provided float value is non-finite.` error in Chrome 128**
+* **⚠️ Fix `The provided float value is non-finite.` error in Chrome 128**
   * Versions since 2024.2.0 are affected
 
 ### 2024.8.1

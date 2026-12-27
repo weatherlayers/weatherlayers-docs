@@ -54,11 +54,11 @@ Max age of the particles in frames. The greater max age, the longer particle tra
 
 #### `speedFactor`
 
-Type: number `0-1`, optional
+Type: number `0-50`, optional
 
 Default: `1`
 
-Speed factor of the particles. The greater speed factor, the longer particle trails.
+Speed factor of the particles. The greater speed factor, the faster the particles move and the longer particle trails. The speed on screen is the same on a flat map and in `GlobeView`.
 
 #### `fps`
 

@@ -8,6 +8,13 @@ New features:
 
 * Add `imageBleed` data property to extend edge values into nodata
 
+Bug fixes:
+
+* Fix particle speed in `GlobeView` to match the flat map
+  * **⚠️ Particles in `GlobeView` are about 3x slower**, multiply `speedFactor` by 3.14 to keep the previous speed
+* Fix slow Grid layer in `GlobeView` when moving the map
+* Fix masking of nodata values that can't be represented exactly in float32
+
 Peer dependencies:
 
 * **⚠️ Upgrade to deck.gl 10.0.0**

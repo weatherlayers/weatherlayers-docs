@@ -73,7 +73,7 @@ const deckgl = new Deck({
 
 ### Data Properties
 
-See [Data properties](data.md#data-properties) common for all layers.
+See [Data properties](data-properties.md) common for all layers.
 
 ### Style Properties
 

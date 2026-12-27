@@ -10,7 +10,8 @@ New features:
 
 Minor changes:
 
-* Reduce memory usage of Particle layer by a third
+* Improve Particle layer performance
+  * Reduce GPU memory usage by a third
 
 Bug fixes:
 

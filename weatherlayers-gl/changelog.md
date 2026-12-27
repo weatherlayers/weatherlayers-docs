@@ -24,6 +24,8 @@ Bug fixes:
 * Fix slow Grid layer in `GlobeView` when moving the map
   * [https://github.com/weatherlayers/weatherlayers-gl/issues/27](https://github.com/weatherlayers/weatherlayers-gl/issues/27)
 * Fix masking of nodata values that can't be represented exactly in float32
+* Fix Grid and High-Low layer values at the antimeridian with global data
+* Fix `Float textures are required` error on devices that don't support rendering to float textures
 
 Peer dependencies:
 

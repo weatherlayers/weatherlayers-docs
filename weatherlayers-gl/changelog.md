@@ -15,6 +15,7 @@ Bug fixes:
   * [https://github.com/weatherlayers/weatherlayers-gl/issues/27](https://github.com/weatherlayers/weatherlayers-gl/issues/27)
 * Fix particles moving in a wrong direction or not moving in high zoom levels
   * Particles are now rendered in all zoom levels by default, set `maxZoom: 15` in `ParticleLayer` to keep the previous limit
+  * [https://github.com/weatherlayers/weatherlayers-gl/issues/9](https://github.com/weatherlayers/weatherlayers-gl/issues/9)
 * Fix slow Grid layer in `GlobeView` when moving the map
   * [https://github.com/weatherlayers/weatherlayers-gl/issues/27](https://github.com/weatherlayers/weatherlayers-gl/issues/27)
 * Fix masking of nodata values that can't be represented exactly in float32

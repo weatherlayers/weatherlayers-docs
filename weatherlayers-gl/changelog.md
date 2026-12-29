@@ -16,11 +16,11 @@ Minor changes:
 
 Bug fixes:
 
-* Fix opacity in Raster layer, semi-transparent colors were too dark
+* Fix opacity in Raster layer, alpha was applied twice, which made semi-transparent colors too muted
   * **⚠️ Breaking change: Raster layers with `opacity` below 1 or a semi-transparent palette are brighter**, opaque rasters don't change
   * On a dark basemap, square the value to keep a similar look, e.g. use `opacity: 0.04` instead of `opacity: 0.2`. On a light basemap, adjust the value visually
   * Grid and border in Raster layer are now drawn in the exact color that is set, they were too bright
-  * [https://github.com/weatherlayers/weatherlayers-gl/pull/65](https://github.com/weatherlayers/weatherlayers-gl/pull/65)
+  * Same fix as in deck.gl BitmapLayer, see [https://github.com/visgl/deck.gl/pull/7441](https://github.com/visgl/deck.gl/pull/7441)
 * Fix particle speed in `GlobeView` to match the flat map
   * **⚠️ Particles in `GlobeView` are about 3x slower**, multiply `speedFactor` by 3.14 to keep the previous speed
   * [https://github.com/weatherlayers/weatherlayers-gl/issues/27](https://github.com/weatherlayers/weatherlayers-gl/issues/27)

@@ -38,7 +38,7 @@ For integrating any custom data (NetCDF, GRIB), the data needs to be transformed
     * nodata - `0` in A channel
 * GeoTIFF (Uint8)
   * scalar - band 1
-    * nodata - nodata value set in the file, e.g. with `gdal_translate -a_nodata 0`, or `0` in band 4
+    * nodata - `0` in band 4, or a nodata value set in the file, e.g. with `gdal_translate -a_nodata 0`, the value must not be used by valid data
   * vector - bands 1 and 2
     * nodata - `0` in band 4
 * GeoTIFF (Float16, Float32)

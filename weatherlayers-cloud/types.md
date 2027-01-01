@@ -94,7 +94,7 @@ Dataset data.
 
 ```typescript
 interface TextureData {
-  data: Uint8Array | Uint8ClampedArray | Float32Array;
+  data: Uint8Array | Uint8ClampedArray | Float16Array | Float32Array;
   width: number;
   height: number;
 }

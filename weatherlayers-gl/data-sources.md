@@ -18,6 +18,12 @@ For integrating any custom data (NetCDF, GRIB), the data needs to be transformed
   * lower precision, higher compression ratio for lower file size
   * recommended for visualization purposes
   * original data bounds need to be provided to unscale the data into the original data, see [Data Properties imageUnscale](layers/data-properties.md#imageunscale)
+* Float16
+  * original data rounded to about 3 significant digits, e.g. values between 512 and 1024 are rounded to 0.5
+  * half the memory of Float32, no need to provide original data bounds
+  * values are limited to ±65504
+  * recommended for visualization purposes, if Uint8 is not precise enough
+  * requires a browser with [`Float16Array`](https://caniuse.com/mdn-javascript_builtins_float16array) support, GeoTIFF files are loaded as Float32 in older browsers
 * Float32
   * original data
   * better precision, lower compression ratio and larger file size
@@ -35,7 +41,7 @@ For integrating any custom data (NetCDF, GRIB), the data needs to be transformed
     * nodata - `0` in band 2
   * vector - bands 1 and 2
     * nodata - `0` in band 4
-* GeoTIFF (Float32)
+* GeoTIFF (Float16, Float32)
   * scalar - band 1
     * nodata - `NaN` in band 1
   * vector - bands 1 and 2
@@ -96,3 +102,15 @@ WeatherLayers GL configuration:
 
 * `imageType: WeatherLayers.ImageType.VECTOR`
 * `imageUnscale: [-128, 127]`
+
+### Example – Temperature from GRIB to Float16 GeoTIFF
+
+{% code overflow="wrap" %}
+```sh
+gdal_translate -ot Float32 -co NBITS=16 -co COMPRESS=DEFLATE --config GRIB_NORMALIZE_UNITS=NO temperature.grib temperature.tif
+```
+{% endcode %}
+
+WeatherLayers GL configuration:
+
+* `imageType: WeatherLayers.ImageType.SCALAR`

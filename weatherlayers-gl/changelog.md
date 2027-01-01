@@ -7,6 +7,8 @@ _TBD_
 New features:
 
 * Add `imageBleed` data property to extend edge values into nodata
+* Add support for Float16 data type, it needs half the memory of Float32
+  * **⚠️ `loadTextureData` returns `Float16Array` instead of `Float32Array` for Float16 GeoTIFF files**, in browsers that support it
 
 Minor changes:
 
@@ -29,7 +31,8 @@ Bug fixes:
   * [https://github.com/weatherlayers/weatherlayers-gl/issues/9](https://github.com/weatherlayers/weatherlayers-gl/issues/9)
 * Fix slow Grid layer in `GlobeView` when moving the map
   * [https://github.com/weatherlayers/weatherlayers-gl/issues/27](https://github.com/weatherlayers/weatherlayers-gl/issues/27)
-* Fix masking of nodata values that can't be represented exactly in float32
+* Fix masking of nodata values that can't be represented exactly in float32 or float16
+* Fix contours drawn at the edges of nodata in float data
 * Fix Grid and HighLow layer values at the antimeridian with global data
 * Fix `Float textures are required` error on devices that support float textures only for reading
 

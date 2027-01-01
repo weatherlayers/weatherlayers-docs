@@ -32,6 +32,14 @@ Image type.
 * `SCALAR` - contains a single variable
 * `VECTOR` - contains two variables, `u` and `v` vector components
 
+#### `ImageBands`
+
+```typescript
+type ImageBands = [scalar: number] | [u: number, v: number] | null;
+```
+
+Bands used as a scalar, or as vector components `u`, `v`, or null to use the first bands. Bands are numbered from 1.
+
 #### `ImageUnscale`
 
 ```typescript
@@ -50,6 +58,7 @@ interface ImageProperties {
   imageInterpolation: ImageInterpolation;
   imageWeight: number;
   imageType: ImageType;
+  imageBands?: ImageBands;
   imageUnscale: ImageUnscale;
   imageMinValue: number | null;
   imageMaxValue: number | null;

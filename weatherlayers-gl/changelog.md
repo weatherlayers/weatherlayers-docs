@@ -7,6 +7,7 @@ _TBD_
 New features:
 
 * Add `imageBleed` data property to extend edge values into nodata
+* Add `imageBands` data property to select bands used as a scalar or vector, layers can share a single image with multiple variables
 * Add support for Float16 data type, it needs half the memory of Float32
   * **⚠️ `loadTextureData` returns `Float16Array` instead of `Float32Array` for Float16 GeoTIFF files**, in browsers that support it
 

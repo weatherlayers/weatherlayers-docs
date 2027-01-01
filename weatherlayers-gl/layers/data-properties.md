@@ -6,7 +6,7 @@ Data properties common for all layers.
 
 Type: [`TextureData`](../types.md#texturedata), required
 
-Data type can be either Uint8 (`Uint8Array`, `Uint8ClampedArray`) or Float32 (`Float32Array`).
+Data type can be either Uint8 (`Uint8Array`, `Uint8ClampedArray`), Float16 (`Float16Array`) or Float32 (`Float32Array`).
 
 Data length must be `width * height * bandsCount`.
 

@@ -18,6 +18,12 @@ For integrating any custom data (NetCDF, GRIB), the data needs to be transformed
   * lower precision, higher compression ratio for lower file size
   * recommended for visualization purposes
   * original data bounds need to be provided to unscale the data into the original data, see [Data Properties imageUnscale](layers/data-properties.md#imageunscale)
+* Float16
+  * original data rounded to about 3 significant digits, e.g. values between 512 and 1024 are rounded to 0.5
+  * half the memory of Float32, no need to provide original data bounds
+  * values are limited to ±65504
+  * recommended for visualization purposes, if Uint8 is not precise enough
+  * requires a browser with [`Float16Array`](https://caniuse.com/mdn-javascript_builtins_float16array) support, GeoTIFF files are loaded as Float32 in older browsers
 * Float32
   * original data
   * better precision, lower compression ratio and larger file size
@@ -35,7 +41,7 @@ For integrating any custom data (NetCDF, GRIB), the data needs to be transformed
     * nodata - `0` in band 2
   * vector - bands 1 and 2
     * nodata - `0` in band 4
-* GeoTIFF (Float32)
+* GeoTIFF (Float16, Float32)
   * scalar - band 1
     * nodata - `NaN` in band 1
   * vector - bands 1 and 2
@@ -55,7 +61,7 @@ See [gdalwarp](https://gdal.org/programs/gdalwarp.html) for transformations betw
 
 See [gdal\_calc](https://gdal.org/en/stable/programs/gdal_calc.html) for calculations and [gdalbuildvrt](https://gdal.org/en/stable/programs/gdalbuildvrt.html) for merging files.
 
-### Example – Temperature from GRIB to PNG
+### Example – Temperature from GRIB to Uint8 PNG
 
 Scale from \[213.15, 325.15] to \[0, 255], disable GDAL unit normalization from K to C:
 
@@ -70,7 +76,35 @@ WeatherLayers GL configuration:
 * `imageType: WeatherLayers.ImageType.SCALAR`
 * `imageUnscale: [213.15, 325.15]`
 
-### Example – Wind from GRIB to PNG
+### Example – Temperature from GRIB to Float16 GeoTIFF
+
+Store original data in 16 bits, disable GDAL unit normalization from K to C:
+
+{% code overflow="wrap" %}
+```sh
+gdal_translate -ot Float32 -co NBITS=16 -co COMPRESS=DEFLATE --config GRIB_NORMALIZE_UNITS=NO temperature.grib temperature.tif
+```
+{% endcode %}
+
+WeatherLayers GL configuration:
+
+* `imageType: WeatherLayers.ImageType.SCALAR`
+
+### Example – Temperature from GRIB to Float32 GeoTIFF
+
+Store original data, disable GDAL unit normalization from K to C:
+
+{% code overflow="wrap" %}
+```sh
+gdal_translate -ot Float32 -co COMPRESS=DEFLATE --config GRIB_NORMALIZE_UNITS=NO temperature.grib temperature.tif
+```
+{% endcode %}
+
+WeatherLayers GL configuration:
+
+* `imageType: WeatherLayers.ImageType.SCALAR`
+
+### Example – Wind from GRIB to Uint8 PNG
 
 Merge U and V files:
 
@@ -96,3 +130,53 @@ WeatherLayers GL configuration:
 
 * `imageType: WeatherLayers.ImageType.VECTOR`
 * `imageUnscale: [-128, 127]`
+
+### Example – Wind from GRIB to Float16 GeoTIFF
+
+Merge U and V files:
+
+* band 1: U variable
+* band 2: V variable
+
+{% code overflow="wrap" %}
+```sh
+gdalbuildvrt -separate wind.vrt wind_u.grib wind_v.grib
+```
+{% endcode %}
+
+Store original data in 16 bits:
+
+{% code overflow="wrap" %}
+```sh
+gdal_translate -ot Float32 -co NBITS=16 -co COMPRESS=DEFLATE wind.vrt wind.tif
+```
+{% endcode %}
+
+WeatherLayers GL configuration:
+
+* `imageType: WeatherLayers.ImageType.VECTOR`
+
+### Example – Wind from GRIB to Float32 GeoTIFF
+
+Merge U and V files:
+
+* band 1: U variable
+* band 2: V variable
+
+{% code overflow="wrap" %}
+```sh
+gdalbuildvrt -separate wind.vrt wind_u.grib wind_v.grib
+```
+{% endcode %}
+
+Store original data:
+
+{% code overflow="wrap" %}
+```sh
+gdal_translate -ot Float32 -co COMPRESS=DEFLATE wind.vrt wind.tif
+```
+{% endcode %}
+
+WeatherLayers GL configuration:
+
+* `imageType: WeatherLayers.ImageType.VECTOR`

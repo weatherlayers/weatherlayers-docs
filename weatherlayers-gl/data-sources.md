@@ -40,7 +40,7 @@ For integrating any custom data (NetCDF, GRIB), the data needs to be transformed
   * scalar - band 1
     * nodata - `0` in band 4, `0` in band 2 marked as alpha, e.g. with `gdalwarp -dstalpha`, or a nodata value set in the file, e.g. with `gdal_translate -a_nodata 0`, the value must not be used by valid data
   * vector - bands 1 and 2
-    * nodata - `0` in band 4, or a nodata value set in the file and used in both bands
+    * nodata - `0` in band 4, `0` in band 3 marked as alpha, or a nodata value set in the file and used in both bands
 * GeoTIFF (Float16, Float32)
   * scalar - band 1
     * nodata - `NaN` in band 1

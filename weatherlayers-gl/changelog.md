@@ -33,10 +33,11 @@ Bug fixes:
   * [https://github.com/weatherlayers/weatherlayers-gl/issues/27](https://github.com/weatherlayers/weatherlayers-gl/issues/27)
 * Fix masking of nodata values that can't be represented exactly in float32 or float16
 * Fix contours drawn at the edges of nodata in float data
-* Fix Uint8 data with 1 or 2 bands
+* Fix Uint8 data with 1, 2 or 3 bands
   * Grid and HighLow layers were empty
   * Nodata value set in Uint8 GeoTIFF files was drawn as the lowest value, `loadTextureData` now returns these files as RGBA with nodata in the alpha channel
   * Alpha in scalar Uint8 GeoTIFF files with 2 bands was ignored
+  * Vector Uint8 GeoTIFF files with 3 bands, with alpha in band 3, were not supported
 * Fix negative directions in `getRasterPoints`, directions are now between 0 and 360
 * Fix Grid and HighLow layer values at the antimeridian with global data
 * Fix `Float textures are required` error on devices that support float textures only for reading

@@ -36,6 +36,7 @@ Bug fixes:
 * Fix Uint8 data with 1 or 2 bands
   * Grid and HighLow layers were empty
   * Nodata value set in Uint8 GeoTIFF files was drawn as the lowest value, `loadTextureData` now returns these files as RGBA with nodata in the alpha channel
+  * Alpha in scalar Uint8 GeoTIFF files with 2 bands was ignored
 * Fix negative directions in `getRasterPoints`, directions are now between 0 and 360
 * Fix Grid and HighLow layer values at the antimeridian with global data
 * Fix `Float textures are required` error on devices that support float textures only for reading

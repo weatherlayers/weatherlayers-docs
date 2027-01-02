@@ -50,6 +50,8 @@ For integrating any custom data (NetCDF, GRIB), the data needs to be transformed
     * nodata - `NaN` in band 1
   * vector - bands 1 and 2
     * nodata - `NaN` in bands 1 and 2
+  * combined - bands 1, 2 and 3, see [Data Properties imageBands](layers/data-properties.md#imagebands)
+    * nodata - `NaN` in bands 1, 2 and 3
 
 ### Supported projections
 

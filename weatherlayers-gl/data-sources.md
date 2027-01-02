@@ -35,8 +35,8 @@ Supported bands count is `1`, `2` or `3`, or `4` with alpha in band 4 (Uint8 onl
 
 Default bands used by layers:
 
-* **scalar - band 1**
-* **vector - bands 1 and 2**, as vector components `u`, `v`
+* scalar - band 1
+* vector - bands 1 and 2, as vector components `u`, `v`
 
 To use other bands, see [`imageBands`](layers/data-properties.md#imagebands).
 

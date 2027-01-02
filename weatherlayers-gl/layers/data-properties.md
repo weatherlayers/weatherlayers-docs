@@ -114,7 +114,7 @@ Band 4 is always alpha and can't be selected.
 
 Type: [`ImageUnscale`](../types.md#imageunscale), optional
 
-Default: `null` (no unscaling)
+Default: `null` (no unscaling, the image contains the original data, e.g. 0-255 in Uint8 data)
 
 Original data value bounds, used to unscale the data if the original data are scaled (quantized).
 

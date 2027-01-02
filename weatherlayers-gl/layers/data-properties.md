@@ -10,7 +10,7 @@ Data type can be either Uint8 (`Uint8Array`, `Uint8ClampedArray`), Float16 (`Flo
 
 Data length must be `width * height * bandsCount`.
 
-Supported bands count is `1`, `2` or `4`. See `imageType` and [Data Sources](../data-sources.md).
+Supported bands count is `1`, `2` or `3`, or `4` with alpha in band 4 (Uint8 only). See `imageType`, `imageBands` and [Data Sources](../data-sources.md).
 
 For multi-band data, the expected format is that the band values are interleaved by pixel. For example, for vector data with `u`, `v` values, the expected format is `[u1, v1, u2, v2, ...]`. This is also known as [BIP format](https://desktop.arcgis.com/en/arcmap/latest/manage-data/raster-and-images/bip-format-example.htm).
 
@@ -101,7 +101,7 @@ new WeatherLayers.ParticleLayer({
 });
 ```
 
-Band 4 of Uint8 data is always alpha and can't be selected.
+Band 4 is always alpha and can't be selected.
 
 #### `imageUnscale`
 

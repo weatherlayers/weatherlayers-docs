@@ -31,27 +31,28 @@ For integrating any custom data (NetCDF, GRIB), the data needs to be transformed
 
 ### Supported data formats
 
+Supported bands count is `1`, `2` or `3`, or `4` with alpha in band 4 (Uint8 only).
+
+Default bands used by image type:
+
+* scalar - band 1
+* vector - bands 1 and 2, as vector components `u`, `v`
+
+To use other bands, see [`imageBands`](layers/data-properties.md#imagebands).
+
+File formats:
+
 * PNG, WebP (Uint8)
-  * scalar - R channel
-    * nodata - `0` in A channel
-  * vector - RG channels
-    * nodata - `0` in A channel
-  * combined - RGB channels, see [Data Properties imageBands](layers/data-properties.md#imagebands)
-    * nodata - `0` in A channel
+  * data - R, G, B channels
+  * nodata - `0` in A channel
 * GeoTIFF (Uint8)
-  * scalar - band 1
-    * nodata - `0` in band 4, `0` in band 2 marked as alpha, e.g. with `gdalwarp -dstalpha`, or a nodata value set in the file, e.g. with `gdal_translate -a_nodata 0`, the value must not be used by valid data
-  * vector - bands 1 and 2
-    * nodata - `0` in band 4, `0` in band 3 marked as alpha, or a nodata value set in the file and used in both bands
-  * combined - bands 1, 2 and 3, see [Data Properties imageBands](layers/data-properties.md#imagebands)
-    * nodata - `0` in band 4, or a nodata value set in the file and used in all bands
+  * data - bands 1 to 3
+  * nodata - one of:
+    * `0` in alpha, in band 4 or in the last band marked as alpha, e.g. with `gdalwarp -dstalpha`
+    * nodata value set in the file and used in all bands, e.g. with `gdal_translate -a_nodata 0`, the value must not be used by valid data
 * GeoTIFF (Float16, Float32)
-  * scalar - band 1
-    * nodata - `NaN` in band 1
-  * vector - bands 1 and 2
-    * nodata - `NaN` in bands 1 and 2
-  * combined - bands 1, 2 and 3, see [Data Properties imageBands](layers/data-properties.md#imagebands)
-    * nodata - `NaN` in bands 1, 2 and 3
+  * data - bands 1 to 3
+  * nodata - `NaN` in all bands, or a nodata value set in the file and used in all bands
 
 ### Supported projections
 

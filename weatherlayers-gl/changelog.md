@@ -8,6 +8,7 @@ New features:
 
 * Add `imageBleed` data property to extend edge values into nodata
 * Add `imageBands` data property to select bands used as a scalar or vector, layers can share a single image with multiple variables
+* Add support for images with 3 data bands
 * Add support for Float16 data type, it needs half the memory of Float32
   * **⚠️ `loadTextureData` returns `Float16Array` instead of `Float32Array` for Float16 GeoTIFF files**, in browsers that support it
 
@@ -36,9 +37,7 @@ Bug fixes:
 * Fix contours drawn at the edges of nodata in float data
 * Fix Uint8 data with 1, 2 or 3 bands
   * Grid and HighLow layers were empty
-  * Nodata value set in Uint8 GeoTIFF files was drawn as the lowest value, `loadTextureData` now returns these files as RGBA with nodata in the alpha channel
-  * Alpha in scalar Uint8 GeoTIFF files with 2 bands was ignored
-  * Vector Uint8 GeoTIFF files with 3 bands, with alpha in band 3, were not supported
+  * Alpha and nodata value in Uint8 GeoTIFF files were ignored or not supported, `loadTextureData` now returns these files as RGBA with nodata in the alpha channel
 * Fix negative directions in `getRasterPoints`, directions are now between 0 and 360
 * Fix Grid and HighLow layer values at the antimeridian with global data
 * Fix `Float textures are required` error on devices that support float textures only for reading

@@ -72,6 +72,37 @@ Default: `SCALAR` (for layers that support both scalar and vector data), `VECTOR
 
 Image type, scalar or vector.
 
+#### `imageBands`
+
+Type: [`ImageBands`](../types.md#imagebands), optional
+
+Default: `[1]` for `imageType: SCALAR`, `[1, 2]` for `imageType: VECTOR`
+
+Bands of the image used as a scalar, or as vector components `u`, `v`. Bands are numbered from 1, same as in GDAL. In PNG and WebP, bands 1, 2 and 3 are the R, G and B channels.
+
+Useful for sharing a single image with multiple variables between layers. For example, with wind speed in band 1, and wind `u`, `v` in bands 2 and 3:
+
+```javascript
+new WeatherLayers.RasterLayer({
+  id: 'raster',
+  image,
+  imageType: WeatherLayers.ImageType.SCALAR,
+  imageBands: [1],
+  imageUnscale: [0, 50],
+  // ...
+});
+new WeatherLayers.ParticleLayer({
+  id: 'particle',
+  image,
+  imageType: WeatherLayers.ImageType.VECTOR,
+  imageBands: [2, 3],
+  imageUnscale: [-50, 50],
+  // ...
+});
+```
+
+Band 4 of Uint8 data is always alpha and can't be selected.
+
 #### `imageUnscale`
 
 Type: [`ImageUnscale`](../types.md#imageunscale), optional

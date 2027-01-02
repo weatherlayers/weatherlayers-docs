@@ -35,7 +35,9 @@ Image type.
 #### `ImageBands`
 
 ```typescript
-type ImageBands = [scalar: number] | [u: number, v: number] | null;
+type ScalarBands = [scalar: number];
+type VectorBands = [u: number, v: number];
+type ImageBands = ScalarBands | VectorBands | null;
 ```
 
 Bands used as a scalar, or as vector components `u`, `v`, or null to use the first bands. Bands are numbered from 1.

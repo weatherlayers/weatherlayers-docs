@@ -72,7 +72,7 @@ Default: `SCALAR` (for layers that support both scalar and vector data), `VECTOR
 
 Image type, scalar or vector.
 
-Default bands used by layers:
+Default bands used by image type:
 
 * scalar - band 1
 * vector - bands 1 and 2, as vector components `u`, `v`

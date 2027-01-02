@@ -33,7 +33,7 @@ For integrating any custom data (NetCDF, GRIB), the data needs to be transformed
 
 Supported bands count is `1`, `2` or `3`, or `4` with alpha in band 4 (Uint8 only).
 
-Default bands used by layers:
+Default bands used by image type:
 
 * scalar - band 1
 * vector - bands 1 and 2, as vector components `u`, `v`

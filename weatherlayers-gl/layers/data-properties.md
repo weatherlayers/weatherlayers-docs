@@ -160,7 +160,7 @@ Minimal zoom limit to render the layer.
 
 Type: number `0-20`, optional
 
-Default: `10` (ContourLayer), `null` (other layers, no limit)
+Default: `13` (ContourLayer), `null` (other layers, no limit)
 
 Maximal zoom limit to render the layer.
 

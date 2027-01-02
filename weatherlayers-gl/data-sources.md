@@ -38,7 +38,7 @@ Default bands used by layers:
 * **scalar - band 1**
 * **vector - bands 1 and 2**, as vector components `u`, `v`
 
-To use other bands, see [imageType](layers/data-properties.md#imagetype) and [imageBands](layers/data-properties.md#imagebands).
+To use other bands, see [`imageType`](layers/data-properties.md#imagetype) and [`imageBands`](layers/data-properties.md#imagebands).
 
 File formats:
 

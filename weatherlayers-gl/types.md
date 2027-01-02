@@ -35,8 +35,8 @@ Image type.
 #### `ImageBands`
 
 ```typescript
-type ScalarBands = [magnitude: number];
-type VectorBands = [u: number, v: number];
+type ScalarBands = [bandMagnitude: number];
+type VectorBands = [bandU: number, bandV: number];
 type ImageBands = ScalarBands | VectorBands | null;
 ```
 

@@ -31,7 +31,16 @@ For integrating any custom data (NetCDF, GRIB), the data needs to be transformed
 
 ### Supported data formats
 
-Images can have 1 to 3 data bands, and optionally alpha in Uint8 data. Bands used by a layer are selected with [Data Properties imageType](layers/data-properties.md#imagetype) and [Data Properties imageBands](layers/data-properties.md#imagebands). By default, band 1 is used as a scalar, or bands 1 and 2 are used as vector components `u`, `v`.
+Supported bands count is `1`, `2` or `3`, or `4` with alpha in band 4 (Uint8 only).
+
+Default bands used by layers:
+
+* **scalar - band 1**
+* **vector - bands 1 and 2**, as vector components `u`, `v`
+
+To use other bands, see [imageType](layers/data-properties.md#imagetype) and [imageBands](layers/data-properties.md#imagebands).
+
+File formats:
 
 * PNG, WebP (Uint8)
   * data - R, G, B channels

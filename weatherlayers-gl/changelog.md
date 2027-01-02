@@ -35,7 +35,7 @@ Bug fixes:
   * [https://github.com/weatherlayers/weatherlayers-gl/issues/27](https://github.com/weatherlayers/weatherlayers-gl/issues/27)
 * Fix masking of nodata values that can't be represented exactly in float32 or float16
 * Fix rough contours in high zoom levels in data with large values, e.g. pressure
-  * Contours are now rendered up to zoom 13 by default, set `maxZoom: 10` in `ContourLayer` to keep the previous limit
+  * Contours are now rendered up to zoom 13 by default
 * Fix contours drawn at the edges of nodata in float data
 * Fix Uint8 data with 1, 2 or 3 bands
   * Grid and HighLow layers were empty

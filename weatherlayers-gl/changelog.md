@@ -40,7 +40,6 @@ Bug fixes:
   * Alpha and nodata value in Uint8 GeoTIFF files were ignored or not supported, `loadTextureData` now returns these files as RGBA with nodata in the alpha channel
 * Fix nodata in Uint8 data with alpha without `imageUnscale`, nodata pixels were drawn as values
 * Fix values of Uint8 data without `imageUnscale` in Raster, Contour and Particle layers, they were 0-1 instead of the original 0-255
-  * **⚠️ Breaking change: adjust `palette`, `imageMinValue`, `imageMaxValue`, `interval` and `speedFactor` if they were set for values 0-1**, data with `imageUnscale` and Float data don't change
 * Fix negative directions in `getRasterPoints`, directions are now between 0 and 360
 * Fix Grid and HighLow layer values at the antimeridian with global data
 * Fix `Float textures are required` error on devices that support float textures only for reading
